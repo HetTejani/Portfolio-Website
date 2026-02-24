@@ -104,9 +104,9 @@ Color palette uses HSL values for easy customization:
 
 ## 🔧 Backend Integration (Future)
 
-For full backend functionality (contact form storage, email sending), connect to **Lovable Cloud**:
+For full backend functionality (contact form storage, email sending), you can integrate with a backend service:
 
-1. Click "Connect Lovable Cloud" in the Lovable editor
+1. Set up a Supabase project
 2. Create database tables for contact submissions
 3. Create edge functions for:
    - Storing contact form messages
@@ -119,9 +119,9 @@ For full backend functionality (contact form storage, email sending), connect to
 # Email Service (Resend)
 RESEND_API_KEY=your_resend_api_key
 
-# Database (auto-configured with Lovable Cloud)
-SUPABASE_URL=auto_configured
-SUPABASE_ANON_KEY=auto_configured
+# Database (Supabase)
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 ## 📱 Responsive Breakpoints
