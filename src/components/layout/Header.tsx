@@ -3,12 +3,13 @@
  * Includes smooth scroll and active section highlighting
  */
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, Linkedin, Github, Instagram } from "lucide-react";
 import { NAV_LINKS, PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
 import { useTheme } from "@/hooks/useTheme";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
+import logo from "../assets/logo.png";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -41,7 +42,7 @@ export function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
     if (target) {
@@ -58,8 +59,23 @@ export function Header() {
     >
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Spacer for layout balance */}
-          <div className="w-8 lg:w-0" />
+          {/* Logo */}
+          <motion.a
+            href="#home"
+            onClick={(e) => handleNavClick(e, "#home")}
+            className="flex-shrink-0 group"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            <img
+              src={logo}
+              alt="HT"
+              className="h-9 lg:h-10 w-auto rounded-sm drop-shadow-[0_0_5px_hsl(var(--accent)/0.3)] group-hover:drop-shadow-[0_0_10px_hsl(var(--accent)/0.4)] transition-all duration-250"
+            />
+          </motion.a>
 
           {/* Desktop Navigation */}
           <motion.div
