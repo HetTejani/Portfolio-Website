@@ -65,6 +65,40 @@ export const SKILLS = {
 
 export const PROJECTS = [
   {
+    id: "scms",
+    title: "Service & Complaint Management System (SCMS)",
+    subtitle: "Full-Stack Web Application",
+    description: "A comprehensive full-stack web application enabling users to register and track service requests/complaints via a centralized platform. Built with React.js, Tailwind CSS, Node.js, Express.js, and MySQL. Features secure authentication, role-based dashboards, and scalable REST APIs.",
+    techStack: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MySQL"],
+    features: [
+      "Role-based authentication (User & Admin dashboards)",
+      "Online complaint/service request registration",
+      "Real-time tracking system",
+      "RESTful backend APIs",
+      "Responsive UI with React + Tailwind",
+    ],
+    liveUrl: "#",
+    githubUrl: "https://github.com/HetTejani/SCMS-frontend",
+    image: null,
+  },
+  {
+    id: "portfolio-website",
+    title: "Portfolio Website",
+    subtitle: "Personal Developer Portfolio",
+    description: "A personal portfolio showcasing skills in HTML, CSS, JavaScript, Python, C, and featured projects. Highlights Computer Engineering education, internships, achievements, and provides easy networking through integrated contact and social media links.",
+    techStack: ["TypeScript", "React", "Tailwind CSS", "Vite"],
+    features: [
+      "Clean layout highlighting background and skills",
+      "Project gallery with descriptions",
+      "Contact + social media integration",
+      "Achievements & leadership roles showcase",
+      "Responsive design with Tailwind CSS",
+    ],
+    liveUrl: "https://het-tejani-portfolio.vercel.app/",
+    githubUrl: "https://github.com/HetTejani/Portfolio-Website",
+    image: null,
+  },
+  {
     id: "ratri-nukkad",
     title: "Ratri Nukkad",
     subtitle: "Restaurant Website",
@@ -120,9 +154,9 @@ export const PROJECTS = [
 export const EDUCATION = [
   {
     degree: "Diploma in Computer Engineering",
-    institution: "The CVM University",
+    institution: "The CVM University - G. H. Patel College of Engineering and Technology(GCET)",
     period: "2023 – Present",
-    grade: "CGPA 9.18 / 10",
+    grade: "CGPA 9.38 / 10",
     description: "Currently pursuing diploma with focus on software development and computer systems.",
   },
   {
@@ -175,8 +209,18 @@ export const ACHIEVEMENTS = [
   },
   {
     title: "Academic Excellence",
-    description: "Maintaining CGPA of 9.18/10 in Computer Engineering Diploma",
+    description: "Maintaining CGPA of 9.38/10 in Computer Engineering Diploma",
     type: "academic",
+  },
+  {
+    title: "Organizing Core Committee — Innostra'25",
+    description: "Selected for the organizing core committee of the First Chapter of Innostra'25, contributing to event planning and execution",
+    type: "leadership",
+  },
+  {
+    title: "Discipline & Decoration Committee Lead",
+    description: "Led the Discipline & Decoration Committee at Innostra'25, ensuring event quality and participant experience",
+    type: "leadership",
   },
 ] as const;
 
@@ -202,8 +246,8 @@ export const POSITIONS_OF_RESPONSIBILITY = [
     period: "2025",
   },
   {
-    title: "Training & Placement Cell Coordinator",
-    organization: "GCET (Volunteer)",
+    title: "Student Coordinator",
+    organization: "Training & Placement Cell, GCET",
     period: "2025 – Present",
   },
 ] as const;

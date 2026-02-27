@@ -36,6 +36,15 @@
   </head>
 
   <body>
+    <!-- simple preloader shown until React app mounts -->
+    <div id="preloader" class="fixed inset-0 flex items-center justify-center bg-background z-50">
+      <img
+        src="/favicon_io/favicon-32x32.png"
+        alt="Loading"
+        class="w-12 h-12 animate-spin"
+      />
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

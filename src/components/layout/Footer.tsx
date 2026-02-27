@@ -3,8 +3,9 @@
  */
 
 import { motion } from "framer-motion";
-import { Linkedin, Github, Instagram, Heart } from "lucide-react";
+import { Linkedin, Github, Instagram } from "lucide-react";
 import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
+import logo from "@/components/assets/logo.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -20,9 +21,12 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="w-10 h-10 rounded-lg bg-accent text-accent-foreground flex items-center justify-center font-bold text-sm">
-              {PERSONAL_INFO.initials}
-            </span>
+            {/* swapped initials badge for logo image */}
+            <img
+              src={logo}
+              alt="Logo"
+              className="w-10 h-10 rounded-lg object-cover"
+            />
             <div>
               <p className="font-semibold text-foreground">{PERSONAL_INFO.name}</p>
               <p className="text-sm text-muted-foreground">{PERSONAL_INFO.title}</p>
@@ -76,8 +80,7 @@ export function Footer() {
           transition={{ delay: 0.2 }}
         >
           <p className="text-sm text-muted-foreground flex items-center justify-center gap-1">
-            © {currentYear} {PERSONAL_INFO.name}. Built with
-            <Heart size={14} className="text-accent inline" />
+            © {currentYear} {PERSONAL_INFO.name}.
             All rights reserved.
           </p>
         </motion.div>

@@ -102,18 +102,59 @@ Color palette uses HSL values for easy customization:
 - Accent: Teal (#14b8a6)
 - Supporting: Neutral grays
 
-## 🔧 Backend Integration (Future)
+## 🔧 Email Integration (Contact Form)
 
-For full backend functionality (contact form storage, email sending), you can integrate with a backend service:
+The contact form now sends real emails using **EmailJS**, a client-side email service. Follow these steps to set it up:
 
-1. Set up a Supabase project
-2. Create database tables for contact submissions
-3. Create edge functions for:
-   - Storing contact form messages
-   - Sending email notifications via Resend
-   - Rate limiting
+### Setup Instructions
 
-### Environment Variables (when backend is added)
+1. **Create an EmailJS Account**
+   - Sign up at [emailjs.com](https://www.emailjs.com/)
+   - Go to Account → API Keys and copy your Public Key
+
+2. **Create an Email Service**
+   - In EmailJS dashboard, go to Email Services
+   - Click "Create New Service" (or select an existing email provider)
+   - Get your Service ID
+
+3. **Create an Email Template**
+   - In Email Templates, click "Create New Template"
+   - Use the following template content:
+   ```
+   Subject: {{subject}}
+   From: {{from_email}} ({{from_name}})
+   Message: {{message}}
+   ```
+   - Get your Template ID
+
+4. **Configure Environment Variables**
+   - Copy `.env.example` to `.env.local`
+   - Fill in your credentials:
+   ```env
+   VITE_EMAILJS_PUBLIC_KEY=your_public_key
+   VITE_EMAILJS_SERVICE_ID=service_xxxxx
+   VITE_EMAILJS_TEMPLATE_ID=template_xxxxx
+   ```
+
+5. **Update Template Variables (if needed)**
+   - Edit `src/components/sections/ContactSection.tsx` 
+   - The form sends these variables to EmailJS:
+     - `to_email` - Recipient (tejanihet05@gmail.com)
+     - `from_name` - Visitor name
+     - `from_email` - Visitor email
+     - `subject` - Subject line
+     - `message` - Message body
+
+### Alternative: Backend Integration
+
+For more advanced features (database storage, rate limiting, backend validation), you can integrate with a backend service:
+
+1. Set up a Vercel Function or similar serverless backend
+2. Create an endpoint to handle form submissions
+3. Use Resend or similar for email sending from backend
+4. Update the form to POST to your backend endpoint
+
+### Backend Environment Variables (if used)
 
 ```env
 # Email Service (Resend)

@@ -2,9 +2,10 @@
  * Contact section with form and contact info
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, Phone, MapPin, Linkedin, Github, Instagram, CheckCircle, AlertCircle } from "lucide-react";
+import emailjs from "@emailjs/browser";
 import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
 import { useToast } from "@/hooks/use-toast";
 
@@ -22,6 +23,11 @@ interface FormErrors {
   message?: string;
 }
 
+// EmailJS Configuration
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
 export function ContactSection() {
   const { toast } = useToast();
   const [formData, setFormData] = useState<FormData>({
@@ -33,6 +39,11 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // Initialize EmailJS
+  useEffect(() => {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }, []);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -89,11 +100,47 @@ export function ContactSection() {
       return;
     }
 
+    // Check if EmailJS is properly configured
+    if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) {
+      toast({
+        title: "Email Service Not Configured",
+        description: "Please contact me via email (tejanihet05@gmail.com) or social media to get in touch.",
+        variant: "destructive",
+      });
+      console.warn(
+        "EmailJS not configured. Missing credentials:",
+        {
+          publicKey: !EMAILJS_PUBLIC_KEY ? "missing" : "present",
+          serviceId: !EMAILJS_SERVICE_ID ? "missing" : "present",
+          templateId: !EMAILJS_TEMPLATE_ID ? "missing" : "present",
+        }
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
-    // Simulate API call (replace with actual backend call)
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Send email via EmailJS
+      const templateParams = {
+        to_email: PERSONAL_INFO.email,
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      };
+
+      console.log("Sending email with params:", {
+        ...templateParams,
+        to_email: "***",
+        from_email: "***",
+      });
+
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams
+      );
       
       setIsSubmitted(true);
       toast({
@@ -103,10 +150,20 @@ export function ContactSection() {
 
       // Reset form
       setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (error) {
+    } catch (error: any) {
+      console.error("Email sending error:", error);
+      
+      // Provide specific error message
+      let errorMessage = "Something went wrong while sending your message.";
+      if (error?.status === 400) {
+        errorMessage = "Invalid email configuration. Please check the EmailJS settings.";
+      } else if (error?.status === 401) {
+        errorMessage = "Authentication failed. Please check your EmailJS Public Key.";
+      }
+      
       toast({
         title: "Error",
-        description: "Something went wrong. Please try again.",
+        description: `${errorMessage} Please contact me directly at tejanihet05@gmail.com or via social media.`,
         variant: "destructive",
       });
     } finally {

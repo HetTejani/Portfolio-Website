@@ -11,8 +11,12 @@ import { PROJECTS } from "@/lib/constants";
 import inventoryManagementImg from "@/components/assets/inventory-management.png";
 import expenseTrackerImg from "@/components/assets/expense-tracker.png";
 import ratriNukkadImg from "@/components/assets/ratri-nukkad.png";
+import scmsImg from "@/components/assets/SCMS_thumbnail.png";
+import portfolioImg from "@/components/assets/Portfolio_thumbnail.png";
 
 const projectImages: Record<string, string> = {
+  "scms": scmsImg,
+  "portfolio-website": portfolioImg,
   "inventory-management": inventoryManagementImg,
   "expense-tracker": expenseTrackerImg,
   "ratri-nukkad": ratriNukkadImg,
